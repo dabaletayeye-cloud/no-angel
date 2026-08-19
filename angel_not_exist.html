@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天使是不存在的 | NEEDY GIRL OVERDOSE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff006e;
+            --hot-pink: #ff1493;
+            --deep-pink: #c71585;
+            --black: #0a0a0a;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --cyan: #00f5ff;
+            --yellow: #ffff00;
+            --purple: #bf00ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--pink);
+            border-radius: 4px;
+        }
+
+        /* 故障效果 */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(-2deg); }
+            40% { transform: skew(2deg); }
+            60% { transform: skew(-1deg); }
+            80% { transform: skew(1deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        @keyframes rgb-shift {
+            0%, 100% { text-shadow: -2px 0 var(--cyan), 2px 0 var(--pink); }
+            25% { text-shadow: 2px 0 var(--cyan), -2px 0 var(--yellow); }
+            50% { text-shadow: -2px 0 var(--purple), 2px 0 var(--cyan); }
+            75% { text-shadow: 2px 0 var(--pink), -2px 0 var(--purple); }
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+            52% { opacity: 0.3; }
+            54% { opacity: 1; }
+            90% { opacity: 1; }
+            92% { opacity: 0.5; }
+            94% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px var(--pink), 0 0 40px var(--deep-pink); }
+            50% { box-shadow: 0 0 40px var(--hot-pink), 0 0 80px var(--pink); }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes danmaku-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-100vw - 100%)); }
+        }
+
+        @keyframes heart-beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes noise {
+            0%, 100% { background-position: 0 0; }
+            10% { background-position: -5% -10%; }
+            20% { background-position: -15% 5%; }
+            30% { background-position: 7% -25%; }
+            40% { background-position: 20% 25%; }
+            50% { background-position: -25% 10%; }
+            60% { background-position: 15% 5%; }
+            70% { background-position: 0% 15%; }
+            80% { background-position: 25% 35%; }
+            90% { background-position: -10% 10%; }
+        }
+
+        /* 扫描线覆盖 */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+        }
+
+        /* 噪点 */
+        .noise {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            animation: noise 0.5s steps(10) infinite;
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--pink);
+        }
+
+        .logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            color: var(--pink);
+            text-shadow: 0 0 10px var(--pink);
+            animation: flicker 3s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink);
+            text-shadow: 0 0 10px var(--pink);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 英雄区 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(255, 0, 110, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(191, 0, 255, 0.1) 0%, transparent 50%),
+                var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255, 0, 110, 0.03) 50px, rgba(255, 0, 110, 0.03) 51px),
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255, 0, 110, 0.03) 50px, rgba(255, 0, 110, 0.03) 51px);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            color: var(--cyan);
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            animation: rgb-shift 2s infinite;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 10vw, 120px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .hero-title .line1 {
+            display: block;
+            color: var(--white);
+            text-shadow: 
+                0 0 20px var(--pink),
+                0 0 40px var(--deep-pink),
+                0 0 80px rgba(255, 0, 110, 0.5);
+            animation: glitch-skew 4s infinite;
+        }
+
+        .hero-title .line2 {
+            display: block;
+            color: var(--pink);
+            font-size: 0.6em;
+            margin-top: 10px;
+            text-shadow: 
+                0 0 20px var(--hot-pink),
+                0 0 40px var(--pink);
+            animation: glitch 3s infinite;
+        }
+
+        .hero-title .japanese {
+            display: block;
+            font-size: 0.3em;
+            color: var(--cyan);
+            margin-top: 15px;
+            font-weight: 400;
+            letter-spacing: 8px;
+            opacity: 0.8;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            letter-spacing: 1px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 40px;
+            background: var(--pink);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 3px;
+            border: 2px solid var(--pink);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .hero-cta:hover::before {
+            left: 100%;
+        }
+
+        .hero-cta:hover {
+            background: transparent;
+            color: var(--pink);
+        }
+
+        /* 漂浮元素 */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-item:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .float-item:nth-child(2) { top: 60%; left: 15%; animation-delay: 1s; }
+        .float-item:nth-child(3) { top: 30%; right: 10%; animation-delay: 2s; }
+        .float-item:nth-child(4) { top: 70%; right: 20%; animation-delay: 3s; }
+        .float-item:nth-child(5) { top: 40%; left: 50%; animation-delay: 4s; }
+
+        /* 弹幕容器 */
+        .danmaku-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .danmaku {
+            position: absolute;
+            left: 100%;
+            white-space: nowrap;
+            font-size: 14px;
+            font-weight: 700;
+            opacity: 0.6;
+            animation: danmaku-scroll linear infinite;
+            will-change: transform;
+        }
+
+        /* 统计条 */
+        .stats-bar {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 60px;
+            z-index: 10;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 24px;
+            color: var(--pink);
+            text-shadow: 0 0 10px var(--pink);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        /* 滚动提示 */
+        .scroll-hint {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: float 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .scroll-hint span {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 3px;
+        }
+
+        .scroll-arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--pink);
+            border-bottom: 2px solid var(--pink);
+            transform: rotate(45deg);
+        }
+
+        /* 内容区块通用 */
+        section {
+            padding: 120px 40px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            color: var(--cyan);
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 5px 15px;
+            border: 1px solid var(--cyan);
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--pink);
+            box-shadow: 0 0 10px var(--pink);
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: rgba(255,255,255,0.5);
+            max-width: 600px;
+            margin: 30px auto 0;
+            line-height: 1.8;
+        }
+
+        /* 关于区块 */
+        .about {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(255, 0, 110, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(191, 0, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-visual .glitch-box {
+            width: 300px;
+            height: 400px;
+            border: 2px solid var(--pink);
+            position: relative;
+            background: rgba(255, 0, 110, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .about-visual .glitch-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--pink), var(--purple), var(--cyan), var(--pink));
+            z-index: -1;
+            animation: glitch 3s infinite;
+            opacity: 0.5;
+        }
+
+        .angel-icon {
+            font-size: 80px;
+            animation: heart-beat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px var(--pink));
+        }
+
+        .broken-text {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            color: var(--pink);
+            text-align: center;
+            line-height: 2;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+
+        .about-text h3 span {
+            color: var(--pink);
+            text-shadow: 0 0 20px var(--pink);
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 2;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+        }
+
+        .about-text .highlight {
+            color: var(--pink);
+            font-weight: 700;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .about-tag {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 0, 110, 0.5);
+            color: var(--pink);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .about-tag:hover {
+            background: var(--pink);
+            color: var(--black);
+            box-shadow: 0 0 20px var(--pink);
+        }
+
+        /* 特性区块 */
+        .features {
+            background: var(--black);
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 0, 110, 0.2);
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: var(--pink);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 0, 110, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+        }
+
+        .feature-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            color: rgba(255, 0, 110, 0.3);
+        }
+
+        /* 画廊区块 */
+        .gallery {
+            background: var(--dark);
+            overflow: hidden;
+        }
+
+        .gallery-marquee {
+            display: flex;
+            width: fit-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        .gallery-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        .gallery-item {
+            width: 350px;
+            height: 250px;
+            margin: 0 15px;
+            border: 2px solid rgba(255, 0, 110, 0.3);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 0, 110, 0.05);
+        }
+
+        .gallery-item::after {
+            content: attr(data-text);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 700;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            transform: translateY(0);
+        }
+
+        .gallery-item:hover {
+            border-color: var(--pink);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .gallery-placeholder {
+            font-size: 60px;
+            opacity: 0.3;
+        }
+
+        /* 药丸区块 */
+        .pills-section {
+            background: var(--black);
+            text-align: center;
+        }
+
+        .pills-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 60px auto 0;
+        }
+
+        .pill {
+            width: 120px;
+            height: 200px;
+            border-radius: 60px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .pill:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .pill-pink {
+            background: linear-gradient(180deg, var(--hot-pink) 0%, var(--deep-pink) 100%);
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.4);
+        }
+
+        .pill-pink:hover {
+            box-shadow: 0 10px 60px rgba(255, 20, 147, 0.6);
+            border-color: var(--white);
+        }
+
+        .pill-cyan {
+            background: linear-gradient(180deg, var(--cyan) 0%, #008b8b 100%);
+            box-shadow: 0 10px 40px rgba(0, 245, 255, 0.4);
+        }
+
+        .pill-cyan:hover {
+            box-shadow: 0 10px 60px rgba(0, 245, 255, 0.6);
+            border-color: var(--white);
+        }
+
+        .pill-purple {
+            background: linear-gradient(180deg, var(--purple) 0%, #4b0082 100%);
+            box-shadow: 0 10px 40px rgba(191, 0, 255, 0.4);
+        }
+
+        .pill-purple:hover {
+            box-shadow: 0 10px 60px rgba(191, 0, 255, 0.6);
+            border-color: var(--white);
+        }
+
+        .pill-emoji {
+            font-size: 40px;
+        }
+
+        .pill-label {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            color: var(--white);
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        /* 终端区块 */
+        .terminal {
+            background: var(--dark);
+            padding: 80px 40px;
+        }
+
+        .terminal-window {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #0d0d0d;
+            border: 1px solid var(--pink);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(255, 0, 110, 0.2);
+        }
+
+        .terminal-header {
+            background: #1a1a1a;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 0, 110, 0.2);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27c93f; }
+
+        .terminal-title {
+            margin-left: 10px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            font-family: monospace;
+        }
+
+        .terminal-body {
+            padding: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #00ff00;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .terminal-prompt {
+            color: var(--pink);
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--pink);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .terminal-error {
+            color: #ff4444;
+        }
+
+        .terminal-warn {
+            color: var(--yellow);
+        }
+
+        .terminal-info {
+            color: var(--cyan);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--black);
+            border-top: 1px solid rgba(255, 0, 110, 0.3);
+            padding: 60px 40px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            color: var(--pink);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px var(--pink);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--pink);
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 2px;
+        }
+
+        .footer-copy .glitch-text {
+            color: var(--pink);
+            animation: rgb-shift 3s infinite;
+        }
+
+        /* 警告弹窗 */
+        .warning-banner {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: rgba(255, 0, 0, 0.9);
+            color: var(--white);
+            padding: 15px 25px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            z-index: 999;
+            animation: flicker 2s infinite;
+            border: 2px solid var(--yellow);
+            display: none;
+        }
+
+        .warning-banner.show {
+            display: block;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-bar {
+                gap: 30px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+        }
+
+        /* 入场动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 扫描线 -->
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <!-- 警告横幅 -->
+    <div class="warning-banner" id="warningBanner">
+        ⚠ 精神污染警告 / MENTAL CONTAMINATION WARNING ⚠
+    </div>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="logo">✟ ANGEL.exe</div>
+        <ul class="nav-links">
+            <li><a href="#about">关于</a></li>
+            <li><a href="#features">特性</a></li>
+            <li><a href="#gallery">画廊</a></li>
+            <li><a href="#terminal">日志</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero" id="home">
+        <div class="floating-elements">
+            <div class="float-item">💊</div>
+            <div class="float-item">💔</div>
+            <div class="float-item">✟</div>
+            <div class="float-item">🎀</div>
+            <div class="float-item">📱</div>
+        </div>
+
+        <div class="danmaku-container" id="danmakuContainer"></div>
+
+        <div class="hero-content">
+            <div class="hero-subtitle">NEEDY GIRL OVERDOSE</div>
+            <h1 class="hero-title">
+                <span class="line1">天使是不存在的</span>
+                <span class="line2">ANGELS DO NOT EXIST</span>
+                <span class="japanese">天使なんていないんだよ</span>
+            </h1>
+            <p class="hero-desc">
+                在霓虹与像素交织的虚拟世界里，超绝最可爱天使酱正在直播。<br>
+                但屏幕背后的真相是——天使从未存在过。
+            </p>
+            <a href="#about" class="hero-cta">
+                <span>进入直播间</span>
+                <span>▶</span>
+            </a>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="followerCount">0</div>
+                <div class="stat-label">FOLLOWERS</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stressCount">0</div>
+                <div class="stat-label">STRESS</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="affectionCount">0</div>
+                <div class="stat-label">AFFECTION</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="dayCount">0</div>
+                <div class="stat-label">DAYS</div>
+            </div>
+        </div>
+
+        <div class="scroll-hint">
+            <span>SCROLL DOWN</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- 关于 -->
+    <section class="about" id="about">
+        <div class="section-header reveal">
+            <div class="section-tag">ABOUT</div>
+            <h2 class="section-title">超绝最可爱天使酱</h2>
+            <p class="section-desc">
+                她是互联网时代的产物，是千万弹幕堆砌出的虚拟偶像。<br>
+                但当你关掉屏幕，天使就会消失。
+            </p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-visual reveal">
+                <div class="glitch-box">
+                    <div class="angel-icon">😇</div>
+                    <div class="broken-text">
+                        SYSTEM<br>
+                        ERROR<br>
+                        ANGEL<br>
+                        NOT FOUND
+                    </div>
+                </div>
+            </div>
+            <div class="about-text reveal">
+                <h3>互联网是 <span>毒药</span> 也是 <span>解药</span></h3>
+                <p>
+                    在这个由<span class="highlight">点赞</span>、<span class="highlight">转发</span>和<span class="highlight">关注</span>构成的世界里，
+                    一个普通女孩戴上了"天使"的面具。她每天直播、发推、回复评论，
+                    用<span class="highlight">💊</span>维持着表面的光鲜亮丽。
+                </p>
+                <p>
+                    但数字不会说谎——<span class="highlight">压力值</span>在飙升，<span class="highlight】">好感度</span>在波动，
+                    <span class="highlight">粉丝数</span>是唯一的救命稻草。当屏幕熄灭，
+                    那个被称为"天使"的存在，就像从未出现过一样。
+                </p>
+                <div class="about-tags">
+                    <span class="about-tag">#ネット依存</span>
+                    <span class="about-tag">#配信者</span>
+                    <span class="about-tag">#メンヘラ</span>
+                    <span class="about-tag">#ピンク薬</span>
+                    <span class="about-tag">#病みかわ</span>
+                    <span class="about-tag">#インターネット</span>
+                    <span class="about-tag">#天使</span>
+                    <span class="about-tag">#不存在</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特性 -->
+    <section class="features" id="features">
+        <div class="section-header reveal">
+            <div class="section-tag">FEATURES</div>
+            <h2 class="section-title">症状表现</h2>
+            <p class="section-desc">
+                每一个特征都是这个时代的精神切片
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <span class="feature-number">01</span>
+                <span class="feature-icon">💊</span>
+                <h3>药物依赖</h3>
+                <p>粉色的小药丸是维持日常的唯一方式。没有它们，天使就会坠落。每一颗都是通往虚拟天堂的门票。</p>
+            </div>
+            <div class="feature-card reveal">
+                <span class="feature-number">02</span>
+                <span class="feature-icon">📱</span>
+                <h3>直播成瘾</h3>
+                <p>屏幕前的笑脸是精心设计的表演。弹幕滚动的速度决定了自我价值。下播后的空虚比直播时更真实。</p>
+            </div>
+            <div class="feature-card reveal">
+                <span class="feature-number">03</span>
+                <span class="feature-icon">💔</span>
+                <h3>情感过载</h3>
+                <p>好感度与压力值在钢丝上跳舞。过度的爱会变成伤害，而过度的伤害又会催生畸形的爱。</p>
+            </div>
+            <div class="feature-card reveal">
+                <span class="feature-number">04</span>
+                <span class="feature-icon">🎀</span>
+                <h3>可爱侵略</h3>
+                <p>超绝最可爱的外表下是濒临崩溃的精神。越可爱，越危险。越危险，越迷人。</p>
+            </div>
+            <div class="feature-card reveal">
+                <span class="feature-number">05</span>
+                <span class="feature-icon">✟</span>
+                <h3>数字殉道</h3>
+                <p>在数据的洪流中，个体意识被不断稀释。最终，人变成了账号，账号变成了数据，数据变成了虚无。</p>
+            </div>
+            <div class="feature-card reveal">
+                <span class="feature-number">06</span>
+                <span class="feature-icon">🌐</span>
+                <h3>网络解离</h3>
+                <p>线上与线下的自我逐渐分裂。哪一个才是真实的？还是说，真实本身就已经不存在了。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 画廊 -->
+    <section class="gallery" id="gallery">
+        <div class="section-header reveal">
+            <div class="section-tag">GALLERY</div>
+            <h2 class="section-title">记忆碎片</h2>
+            <p class="section-desc">
+                这些画面曾经存在过，但现在只存在于缓存中
+            </p>
+        </div>
+
+        <div class="gallery-marquee">
+            <div class="gallery-item" data-text="直播截图 #001 - 2024.01.15">
+                <span class="gallery-placeholder">📸</span>
+            </div>
+            <div class="gallery-item" data-text="药物记录 #003 - 粉色胶囊">
+                <span class="gallery-placeholder">💊</span>
+            </div>
+            <div class="gallery-item" data-text="聊天记录 #007 - 已删除">
+                <span class="gallery-placeholder">💬</span>
+            </div>
+            <div class="gallery-item" data-text="诊断报告 #002 - 重度依赖">
+                <span class="gallery-placeholder">📋</span>
+            </div>
+            <div class="gallery-item" data-text="直播截图 #004 - 弹幕爆炸">
+                <span class="gallery-placeholder">📺</span>
+            </div>
+            <div class="gallery-item" data-text="自拍照 #009 - 滤镜:天使">
+                <span class="gallery-placeholder">🤳</span>
+            </div>
+            <div class="gallery-item" data-text="直播截图 #001 - 2024.01.15">
+                <span class="gallery-placeholder">📸</span>
+            </div>
+            <div class="gallery-item" data-text="药物记录 #003 - 粉色胶囊">
+                <span class="gallery-placeholder">💊</span>
+            </div>
+            <div class="gallery-item" data-text="聊天记录 #007 - 已删除">
+                <span class="gallery-placeholder">💬</span>
+            </div>
+            <div class="gallery-item" data-text="诊断报告 #002 - 重度依赖">
+                <span class="gallery-placeholder">📋</span>
+            </div>
+            <div class="gallery-item" data-text="直播截图 #004 - 弹幕爆炸">
+                <span class="gallery-placeholder">📺</span>
+            </div>
+            <div class="gallery-item" data-text="自拍照 #009 - 滤镜:天使">
+                <span class="gallery-placeholder">🤳</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 药丸选择 -->
+    <section class="pills-section" id="pills">
+        <div class="section-header reveal">
+            <div class="section-tag">CHOICE</div>
+            <h2 class="section-title">今天的选择</h2>
+            <p class="section-desc">
+                三颗药丸，三种命运。你会选择哪一颗？
+            </p>
+        </div>
+
+        <div class="pills-container">
+            <div class="pill pill-pink reveal">
+                <span class="pill-emoji">💗</span>
+                <span class="pill-label">LOVE</span>
+                <span class="pill-label">+Affection</span>
+                <span class="pill-label">-Stress</span>
+            </div>
+            <div class="pill pill-cyan reveal">
+                <span class="pill-emoji">💊</span>
+                <span class="pill-label">DRUG</span>
+                <span class="pill-label">+Follower</span>
+                <span class="pill-label">+Stress</span>
+            </div>
+            <div class="pill pill-purple reveal">
+                <span class="pill-emoji">✟</span>
+                <span class="pill-label">VOID</span>
+                <span class="pill-label">-Affection</span>
+                <span class="pill-label">-Follower</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 终端 -->
+    <section class="terminal" id="terminal">
+        <div class="section-header reveal">
+            <div class="section-tag">SYSTEM LOG</div>
+            <h2 class="section-title">系统日志</h2>
+            <p class="section-desc">
+                最后的记录，来自即将崩溃的系统
+            </p>
+        </div>
+
+        <div class="terminal-window reveal">
+            <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+                <span class="terminal-title">angel_system.log — bash — 80x24</span>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+                <div class="terminal-line" style="animation-delay: 0s;">
+                    <span class="terminal-prompt">root@angel-core:~$</span> systemctl status angel.service
+                </div>
+                <div class="terminal-line" style="animation-delay: 0.5s;">
+                    <span class="terminal-info">● angel.service - Angel Preservation Service</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 1s;">
+                    Loaded: loaded (/etc/systemd/system/angel.service; enabled; vendor preset: enabled)
+                </div>
+                <div class="terminal-line" style="animation-delay: 1.5s;">
+                    Active: <span class="terminal-error">failed</span> (Result: exit-code) since Day 30 03:33:00 CST
+                </div>
+                <div class="terminal-line" style="animation-delay: 2s;">
+                    Process: 1997 ExecStart=/usr/bin/angel --mode=cute --dose=overdose (code=exited, status=1/FAILURE)
+                </div>
+                <div class="terminal-line" style="animation-delay: 2.5s;">
+                    <span class="terminal-warn">WARNING: Affection level critical (3/100)</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 3s;">
+                    <span class="terminal-warn">WARNING: Stress level maximum (100/100)</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 3.5s;">
+                    <span class="terminal-error">ERROR: Angel entity not found in system</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 4s;">
+                    <span class="terminal-error">ERROR: Core belief "angels exist" returned FALSE</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 4.5s;">
+                    <span class="terminal-prompt">root@angel-core:~$</span> cat /var/log/angel/final_message.txt
+                </div>
+                <div class="terminal-line" style="animation-delay: 5s;">
+                    ---
+                </div>
+                <div class="terminal-line" style="animation-delay: 5.5s;">
+                    <span class="terminal-info">"谢谢你一直看着我。"</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 6s;">
+                    <span class="terminal-info">"但是，天使是不存在的。"</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 6.5s;">
+                    <span class="terminal-info">"从一开始就不存在。"</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 7s;">
+                    ---
+                </div>
+                <div class="terminal-line" style="animation-delay: 7.5s;">
+                    <span class="terminal-prompt">root@angel-core:~$</span> <span class="terminal-cursor"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">✟ 天使是不存在的</div>
+            <div class="footer-links">
+                <a href="#">Twitter/X</a>
+                <a href="#">Bilibili</a>
+                <a href="#">Pixiv</a>
+                <a href="#">Steam</a>
+            </div>
+            <p class="footer-copy">
+                <span class="glitch-text">ANGELS DO NOT EXIST</span> — NEEDY GIRL OVERDOSE FAN PROJECT<br>
+                © 2026 天使なんていないんだよ / This is not a game. Or maybe it is.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 弹幕系统
+        const danmakuTexts = [
+            "超绝最可爱天使酱！", "💗💗💗", "kawaii!!!!", "天使降临！", "#ネット依存",
+            "主播好可爱", "结婚！", "💊💊💊", "病みかわいい", "ANGEL IS REAL",
+            "压力好大", "不要下播", "再多看我一眼", "INTERNET OVERDOSE",
+            "✟✟✟", "依存症", "直播不要停", "天使是不存在的", "我爱你",
+            "MENTAL ILLNESS", "メンヘラ", "ピンクの薬", "FOLLOW ME", "💔💔💔"
+        ];
+
+        const danmakuContainer = document.getElementById('danmakuContainer');
+        const colors = ['#ff006e', '#00f5ff', '#ffff00', '#bf00ff', '#ffffff'];
+
+        function createDanmaku() {
+            const el = document.createElement('div');
+            el.className = 'danmaku';
+            el.textContent = danmakuTexts[Math.floor(Math.random() * danmakuTexts.length)];
+            el.style.color = colors[Math.floor(Math.random() * colors.length)];
+            el.style.top = Math.random() * 80 + 10 + '%';
+            el.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            el.style.fontSize = (Math.random() * 8 + 12) + 'px';
+            danmakuContainer.appendChild(el);
+
+            setTimeout(() => el.remove(), 13000);
+        }
+
+        setInterval(createDanmaku, 800);
+
+        // 数字滚动
+        function animateNumber(id, target, duration = 2000) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            let start = 0;
+            const increment = target / (duration / 16);
+
+            function update() {
+                start += increment;
+                if (start < target) {
+                    el.textContent = Math.floor(start).toLocaleString();
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = target.toLocaleString();
+                }
+            }
+            update();
+        }
+
+        // 滚动触发动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+
+                    // 特性卡片依次入场
+                    if (entry.target.classList.contains('feature-card')) {
+                        const cards = document.querySelectorAll('.feature-card');
+                        cards.forEach((card, i) => {
+                            setTimeout(() => card.classList.add('active'), i * 100);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 统计数字动画
+        let statsAnimated = false;
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsAnimated) {
+                    statsAnimated = true;
+                    animateNumber('followerCount', 1000000);
+                    animateNumber('stressCount', 100);
+                    animateNumber('affectionCount', 3);
+                    animateNumber('dayCount', 30);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) statsObserver.observe(statsBar);
+
+        // 鼠标跟随效果
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            document.querySelectorAll('.float-item').forEach((el, i) => {
+                const speed = (i + 1) * 10;
+                el.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // 随机故障效果
+        setInterval(() => {
+            const title = document.querySelector('.hero-title');
+            if (Math.random() > 0.95) {
+                title.style.animation = 'glitch 0.3s';
+                setTimeout(() => {
+                    title.style.animation = '';
+                }, 300);
+            }
+        }, 2000);
+
+        // 警告横幅
+        setTimeout(() => {
+            document.getElementById('warningBanner').classList.add('show');
+        }, 3000);
+
+        // 药丸点击效果
+        document.querySelectorAll('.pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+
+                // 创建粒子效果
+                for (let i = 0; i < 10; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.cssText = `
+                        position: fixed;
+                        width: 6px;
+                        height: 6px;
+                        background: ${getComputedStyle(this).background.includes('255, 20, 147') ? '#ff1493' : getComputedStyle(this).background.includes('0, 245, 255') ? '#00f5ff' : '#bf00ff'};
+                        border-radius: 50%;
+                        pointer-events: none;
+                        z-index: 9999;
+                        left: ${this.getBoundingClientRect().left + this.offsetWidth/2}px;
+                        top: ${this.getBoundingClientRect().top + this.offsetHeight/2}px;
+                    `;
+                    document.body.appendChild(particle);
+
+                    const angle = (Math.PI * 2 * i) / 10;
+                    const velocity = 100 + Math.random() * 100;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+
+                    particle.animate([
+                        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                        { transform: `translate(${vx}px, ${vy}px) scale(0)`, opacity: 0 }
+                    ], {
+                        duration: 800,
+                        easing: 'ease-out'
+                    }).onfinish = () => particle.remove();
+                }
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
